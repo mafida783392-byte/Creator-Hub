@@ -1,0 +1,6 @@
+{
+  "name": "Creator Hub",
+  "description": "One upload. All platforms. Publish and schedule short-form and long-form videos to YouTube, Instagram, and Facebook from one unified studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

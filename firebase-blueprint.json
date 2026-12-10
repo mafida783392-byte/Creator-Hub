@@ -1,0 +1,232 @@
+{
+  "entities": {
+    "CreatorWorkspace": {
+      "title": "CreatorWorkspace",
+      "description": "Authenticated creator profile preferences and publishing defaults stored per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the workspace owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Creator display name."
+        },
+        "defaultPublishMode": {
+          "type": "string",
+          "enum": ["now", "schedule"],
+          "description": "Default publishing mode in Upload Studio."
+        },
+        "autoOptimizeAspect": {
+          "type": "boolean",
+          "description": "Whether vertical 9:16 framing metadata is optimized automatically."
+        },
+        "includeWatermarkFree": {
+          "type": "boolean",
+          "description": "Whether master uploads omit watermarks."
+        },
+        "notifyOnPublish": {
+          "type": "boolean",
+          "description": "Whether publish and schedule confirmations are enabled."
+        },
+        "defaultHashtags": {
+          "type": "array",
+          "description": "Starter hashtag presets (max 15)."
+        },
+        "demoSeeded": {
+          "type": "boolean",
+          "description": "Sentinel flag ensuring initial sample data is seeded at most once."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "defaultPublishMode",
+        "autoOptimizeAspect",
+        "includeWatermarkFree",
+        "notifyOnPublish",
+        "defaultHashtags",
+        "demoSeeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlatformAccount": {
+      "title": "PlatformAccount",
+      "description": "Connected social platform destination configuration (YouTube, Instagram, or Facebook).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "platformId": {
+          "type": "string",
+          "enum": ["youtube", "instagram", "facebook"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "connected": {
+          "type": "boolean"
+        },
+        "selectedForUpload": {
+          "type": "boolean"
+        },
+        "audienceLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "defaultFormat": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "scopes": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "platformId",
+        "name",
+        "handle",
+        "connected",
+        "selectedForUpload",
+        "audienceLabel",
+        "defaultFormat",
+        "lastSyncedAt",
+        "scopes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CreatorPost": {
+      "title": "CreatorPost",
+      "description": "A scheduled or published multi-platform video post record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2200
+        },
+        "hashtags": {
+          "type": "array"
+        },
+        "video": {
+          "type": "object"
+        },
+        "platforms": {
+          "type": "array"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["now", "schedule"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "published"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "scheduledTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "publishedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "description",
+        "hashtags",
+        "video",
+        "platforms",
+        "mode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/CreatorWorkspace"
+      },
+      "description": "Owner-only creator workspace preferences and settings."
+    },
+    "/users/{userId}/accounts/{platformId}": {
+      "schema": {
+        "$ref": "#/entities/PlatformAccount"
+      },
+      "description": "Connected social platform destinations for the creator."
+    },
+    "/users/{userId}/posts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/CreatorPost"
+      },
+      "description": "Scheduled queue and published video history for the creator."
+    }
+  }
+}
